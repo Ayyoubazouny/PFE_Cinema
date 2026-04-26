@@ -1,0 +1,1270 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cinéma Tunisien & Représentations Féminines</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --gold: #b8945f;
+        --gold-light: #d4b483;
+        --gold-pale: #f5ede0;
+        --ink: #1a1612;
+        --ink-mid: #3a3028;
+        --ink-light: #6b5e52;
+        --cream: #faf7f2;
+        --warm-gray: #e8e0d5;
+        --accent-teal: #2d6a6a;
+        --accent-teal-light: #3d8a8a;
+        --slide-bg: #0f0d0b;
+      }
+
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+
+      body {
+        background: #0a0806;
+        font-family: "Inter", sans-serif;
+        overflow: hidden;
+        height: 100vh;
+        width: 100vw;
+      }
+
+      #presentation {
+        width: 100vw;
+        height: 100vh;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .slide {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.65s ease, transform 0.65s ease;
+        transform: translateX(50px);
+      }
+
+      .slide.active {
+        opacity: 1;
+        pointer-events: all;
+        transform: translateX(0);
+      }
+
+      .slide.exit {
+        opacity: 0;
+        transform: translateX(-50px);
+      }
+
+      .slide-inner {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        padding: 44px 60px 38px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .bg-dark-film { background: var(--slide-bg); }
+      .bg-deep-ink { background: linear-gradient(135deg,#0f0d0b 0%,#1a1410 50%,#0c0a08 100%); }
+      .bg-warm-dark { background: linear-gradient(145deg,#120f0c 0%,#1e1712 60%,#111 100%); }
+
+      .slide-inner::before {
+        content:"";
+        position:absolute;
+        inset:0;
+        opacity:0.3;
+        background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+        pointer-events:none;
+        z-index:0;
+      }
+
+      .slide-inner > * { position: relative; z-index: 1; }
+
+      .slide-number {
+        position:absolute;
+        bottom:24px;
+        right:44px;
+        font-size:10px;
+        font-weight:500;
+        letter-spacing:2px;
+        color:var(--ink-light);
+        opacity:0.4;
+        z-index:10;
+      }
+
+      .gold-rule-full {
+        width:100%;
+        height:1px;
+        background:linear-gradient(90deg,transparent,var(--gold) 20%,var(--gold-light) 50%,var(--gold) 80%,transparent);
+        border:none;
+        margin:14px 0;
+        opacity:0.35;
+      }
+
+      .label-tag {
+        font-size:10px;
+        font-weight:600;
+        letter-spacing:3px;
+        text-transform:uppercase;
+        color:var(--gold);
+        margin-bottom:10px;
+        display:block;
+      }
+
+      .slide-title {
+        font-family:"Cormorant Garamond",serif;
+        font-weight:300;
+        color:var(--cream);
+        line-height:1.2;
+      }
+      .slide-title em { font-style:italic; color:var(--gold-light); }
+
+      h1.slide-title { font-size:clamp(2rem,4vw,3.6rem); }
+      h2.slide-title { font-size:clamp(1.5rem,2.8vw,2.6rem); }
+
+      .body-text {
+        font-size:clamp(12px,1vw,14px);
+        line-height:1.7;
+        color:#c5bdb5;
+        font-weight:300;
+      }
+
+      .lead-text {
+        font-family:"Cormorant Garamond",serif;
+        font-size:clamp(.95rem,1.5vw,1.3rem);
+        font-weight:300;
+        font-style:italic;
+        color:#d4ccc4;
+        line-height:1.6;
+      }
+
+      .bullet-list { list-style:none; padding:0; margin:0; }
+
+      .bullet-list li {
+        display:flex;
+        align-items:flex-start;
+        gap:11px;
+        padding:7px 0;
+        border-bottom:1px solid rgba(184,148,95,.08);
+        font-size:clamp(11px,.9vw,13.5px);
+        color:#c5bdb5;
+        line-height:1.5;
+      }
+
+      .bullet-list li:last-child { border-bottom:none; }
+
+      .bullet-dot {
+        width:5px;
+        height:5px;
+        border-radius:50%;
+        background:var(--gold);
+        flex-shrink:0;
+        margin-top:6px;
+      }
+
+      .bullet-list li strong { color:var(--gold-light); font-weight:500; }
+
+      .theory-card {
+        background:rgba(184,148,95,.06);
+        border:1px solid rgba(184,148,95,.2);
+        border-radius:4px;
+        padding:14px 18px;
+        height:100%;
+        transition:border-color .3s;
+      }
+
+      .theory-card:hover { border-color:rgba(184,148,95,.4); }
+
+      .theory-card .card-tag {
+        font-size:9px;
+        letter-spacing:2.5px;
+        text-transform:uppercase;
+        font-weight:600;
+        color:var(--gold);
+        margin-bottom:7px;
+        display:block;
+      }
+
+      .theory-card h4 {
+        font-family:"Cormorant Garamond",serif;
+        font-size:clamp(.95rem,1.3vw,1.2rem);
+        font-weight:400;
+        color:var(--cream);
+        margin-bottom:7px;
+      }
+
+      .theory-card p {
+        font-size:clamp(11px,.82vw,12.5px);
+        color:#a89e94;
+        line-height:1.55;
+        margin:0;
+      }
+
+      .theory-card .concept {
+        display:inline-block;
+        margin-top:9px;
+        font-size:9px;
+        padding:2px 9px;
+        border:1px solid rgba(184,148,95,.3);
+        border-radius:20px;
+        color:var(--gold-light);
+        letter-spacing:.5px;
+      }
+
+      .stat-box {
+        background:rgba(45,106,106,.1);
+        border:1px solid rgba(45,106,106,.3);
+        border-radius:4px;
+        padding:14px 18px;
+        text-align:center;
+      }
+
+      .stat-number {
+        font-family:"Cormorant Garamond",serif;
+        font-size:clamp(1.8rem,3.2vw,3rem);
+        font-weight:300;
+        color:var(--accent-teal-light);
+        line-height:1;
+        margin-bottom:5px;
+      }
+
+      .stat-label {
+        font-size:9px;
+        letter-spacing:1.5px;
+        text-transform:uppercase;
+        color:#7a9a9a;
+      }
+
+      .film-grid {
+        display:grid;
+        grid-template-columns:1fr 1fr;
+        gap:3px;
+        font-size:11px;
+      }
+
+      .film-item {
+        display:flex;
+        align-items:center;
+        gap:7px;
+        padding:5px 9px;
+        border-radius:3px;
+        background:rgba(255,255,255,.02);
+        border-left:2px solid transparent;
+        transition:all .2s;
+      }
+
+      .film-item:hover {
+        background:rgba(184,148,95,.07);
+        border-left-color:var(--gold);
+      }
+
+      .film-year { color:var(--gold); font-weight:600; min-width:34px; font-size:10px; }
+      .film-title { color:#d4ccc4; flex:1; font-style:italic; line-height:1.3; font-size:11px; }
+      .film-director { color:#6a6058; font-size:10px; text-align:right; min-width:90px; }
+
+      .axis-card {
+        border-radius:4px;
+        padding:12px 16px;
+        border-left:3px solid var(--gold);
+        background:rgba(184,148,95,.05);
+        height:100%;
+      }
+
+      .axis-number {
+        font-family:"Cormorant Garamond",serif;
+        font-size:1.8rem;
+        font-weight:300;
+        color:rgba(184,148,95,.22);
+        line-height:1;
+        margin-bottom:3px;
+      }
+
+      .axis-title {
+        font-size:10px;
+        font-weight:600;
+        letter-spacing:1px;
+        color:var(--gold-light);
+        text-transform:uppercase;
+        margin-bottom:6px;
+      }
+
+      .axis-text { font-size:11.5px; color:#a89e94; line-height:1.55; }
+
+      .quote-block {
+        border-left:3px solid var(--gold);
+        padding:14px 20px;
+        background:rgba(184,148,95,.05);
+        border-radius:0 4px 4px 0;
+        font-family:"Cormorant Garamond",serif;
+        font-size:clamp(.95rem,1.4vw,1.25rem);
+        font-style:italic;
+        color:#d4ccc4;
+        line-height:1.7;
+      }
+
+      .cover-bg { background:linear-gradient(160deg,#0f0d0b 0%,#1a1410 40%,#0a0806 100%); }
+
+      .cover-film-strip {
+        position:absolute;
+        top:0;
+        right:0;
+        width:200px;
+        height:100%;
+        opacity:.06;
+        background-image:repeating-linear-gradient(
+          0deg,transparent,transparent 60px,
+          rgba(184,148,95,.5) 60px,rgba(184,148,95,.5) 64px
+        );
+        pointer-events:none;
+      }
+
+      .cover-accent-line {
+        position:absolute;
+        left:0;
+        top:0;
+        bottom:0;
+        width:3px;
+        background:linear-gradient(180deg,transparent,var(--gold) 30%,var(--gold-light) 70%,transparent);
+      }
+
+      .method-flow { display:flex; align-items:center; gap:0; width:100%; }
+
+      .method-step {
+        flex:1;
+        text-align:center;
+        padding:14px 10px;
+        background:rgba(184,148,95,.06);
+        border:1px solid rgba(184,148,95,.2);
+        border-radius:4px;
+        position:relative;
+      }
+
+      .method-step-title {
+        font-size:10px;
+        font-weight:600;
+        letter-spacing:1px;
+        text-transform:uppercase;
+        color:var(--gold-light);
+        margin-bottom:5px;
+        display:block;
+        margin-top:8px;
+      }
+
+      .method-step-text { font-size:10.5px; color:#8a8078; line-height:1.45; }
+      .method-arrow { color:rgba(184,148,95,.3); font-size:18px; padding:0 6px; flex-shrink:0; }
+
+      .interview-item {
+        display:flex;
+        align-items:center;
+        gap:10px;
+        padding:6px 0;
+        border-bottom:1px solid rgba(184,148,95,.06);
+      }
+
+      .interview-item:last-child { border-bottom:none; }
+      .interview-name { font-weight:500; color:#d4ccc4; font-size:11px; min-width:120px; }
+
+      .interview-bar-wrap {
+        flex:1;
+        height:5px;
+        background:rgba(255,255,255,.04);
+        border-radius:3px;
+        overflow:hidden;
+      }
+
+      .interview-bar {
+        height:100%;
+        border-radius:3px;
+        background:linear-gradient(90deg,var(--accent-teal),var(--accent-teal-light));
+      }
+
+      .interview-dur { font-size:10px; color:var(--gold-light); min-width:44px; text-align:right; }
+
+      .constraint-item {
+        display:flex;
+        align-items:flex-start;
+        gap:12px;
+        padding:10px 14px;
+        border-radius:4px;
+        background:rgba(255,255,255,.02);
+        margin-bottom:7px;
+      }
+
+      .constraint-icon-wrap {
+        width:32px;
+        height:32px;
+        border-radius:50%;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        flex-shrink:0;
+      }
+
+      .conclusion-pillar {
+        flex:1;
+        text-align:center;
+        padding:18px 12px;
+        border-top:3px solid transparent;
+      }
+
+      .conclusion-pillar:nth-child(1) { border-color:var(--gold); }
+      .conclusion-pillar:nth-child(2) { border-color:var(--accent-teal); }
+      .conclusion-pillar:nth-child(3) { border-color:#c06060; }
+
+      .conclusion-pillar h5 {
+        font-family:"Cormorant Garamond",serif;
+        font-size:.95rem;
+        font-weight:400;
+        color:var(--cream);
+        margin-bottom:7px;
+      }
+
+      .conclusion-pillar p { font-size:10.5px; color:#7a7068; line-height:1.5; }
+
+      .slide-header {
+        display:flex;
+        align-items:center;
+        justify-content:space-between;
+        margin-bottom:20px;
+      }
+
+      .institution-tag {
+        font-size:9px;
+        letter-spacing:2px;
+        text-transform:uppercase;
+        color:rgba(184,148,95,.4);
+        border:1px solid rgba(184,148,95,.15);
+        padding:2px 7px;
+        border-radius:2px;
+        display:inline-block;
+      }
+
+      .sub-bullet {
+        font-size:10.5px;
+        color:#7a7068;
+        padding-left:16px;
+        margin-top:1px;
+        display:block;
+      }
+
+      .highlight-box {
+        background:rgba(45,106,106,.1);
+        border:1px solid rgba(45,106,106,.3);
+        border-radius:4px;
+        padding:11px 15px;
+      }
+
+      .highlight-box p { font-size:11px; color:#7ac0c0; margin:0; font-style:italic; }
+
+      #nav-bar {
+        position:fixed;
+        bottom:20px;
+        left:50%;
+        transform:translateX(-50%);
+        z-index:100;
+        display:flex;
+        align-items:center;
+        gap:7px;
+        background:rgba(15,13,11,.92);
+        border:1px solid rgba(184,148,95,.2);
+        border-radius:40px;
+        padding:9px 18px;
+        backdrop-filter:blur(12px);
+      }
+
+      .nav-btn {
+        background:none;
+        border:1px solid rgba(184,148,95,.25);
+        color:var(--gold);
+        width:32px;
+        height:32px;
+        border-radius:50%;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        cursor:pointer;
+        transition:all .2s;
+        font-size:13px;
+      }
+
+      .nav-btn:hover { background:rgba(184,148,95,.15); border-color:var(--gold); }
+      .nav-btn:disabled { opacity:.2; cursor:not-allowed; }
+
+      .nav-dots { display:flex; gap:5px; align-items:center; padding:0 6px; }
+
+      .nav-dot {
+        width:5px;
+        height:5px;
+        border-radius:50%;
+        background:rgba(184,148,95,.25);
+        cursor:pointer;
+        transition:all .25s;
+        border:none;
+        padding:0;
+      }
+
+      .nav-dot.active { background:var(--gold); transform:scale(1.35); }
+
+      .nav-counter {
+        font-size:10px;
+        color:rgba(184,148,95,.5);
+        letter-spacing:1px;
+        min-width:38px;
+        text-align:center;
+      }
+
+      #progress-bar {
+        position:fixed;
+        top:0;
+        left:0;
+        height:2px;
+        background:linear-gradient(90deg,var(--gold),var(--gold-light));
+        transition:width .4s ease;
+        z-index:200;
+      }
+
+      @media (max-width:768px) {
+        .slide-inner { padding:24px 20px 34px; }
+        .film-grid { grid-template-columns:1fr; }
+        .method-flow { flex-direction:column; }
+        .method-arrow { transform:rotate(90deg); }
+        .cover-film-strip { display:none; }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="progress-bar"></div>
+    <div id="root" style="display:none;"></div>
+    <div id="presentation">
+
+      <!-- SLIDE 1 — COVER -->
+      <div class="slide active" id="slide-1">
+        <div class="slide-inner cover-bg" style="justify-content:center;">
+          <div class="cover-accent-line"></div>
+          <div class="cover-film-strip"></div>
+
+          <div style="position:absolute;top:36px;left:60px;right:60px;display:flex;justify-content:space-between;align-items:center;">
+            <span class="institution-tag">Mémoire de Master · Sociologie</span>
+            <span style="font-size:10px;letter-spacing:1.5px;color:rgba(184,148,95,.28);">2025 – 2026</span>
+          </div>
+
+          <div style="max-width:800px;">
+            <span class="label-tag" style="margin-bottom:18px;">Question de Départ</span>
+            <h1 class="slide-title" style="margin-bottom:22px;">
+              Cinéma Tunisien<br/>
+              <em>&amp; Représentations Féminines</em>
+            </h1>
+            <hr class="gold-rule-full" style="margin:20px 0;">
+            <p class="lead-text" style="max-width:660px;color:#a89e94;">
+              Comment les pratiques cinématographiques tunisiennes participent-elles à la construction et à la transformation des représentations de la femme dans un contexte postrévolutionnaire marqué par des tensions entre émancipation et contraintes patriarcales&nbsp;?
+            </p>
+            <div style="margin-top:28px;display:flex;gap:16px;flex-wrap:wrap;">
+              <div class="stat-box" style="flex:1;min-width:110px;">
+                <div class="stat-number">31%</div>
+                <div class="stat-label">Réalisatrices</div>
+              </div>
+              <div class="stat-box" style="flex:1;min-width:110px;background:rgba(184,148,95,.06);border-color:rgba(184,148,95,.2);">
+                <div class="stat-number" style="color:var(--gold-light);">15</div>
+                <div class="stat-label">Films analysés</div>
+              </div>
+              <div class="stat-box" style="flex:1;min-width:110px;">
+                <div class="stat-number">10</div>
+                <div class="stat-label">Entretiens</div>
+              </div>
+              <div class="stat-box" style="flex:1;min-width:110px;">
+                <div class="stat-number" style="color:var(--gold-light);">30<span style="font-size:1.1rem">ans</span></div>
+                <div class="stat-label">1994 – 2024</div>
+              </div>
+            </div>
+          </div>
+
+          <div style="position:absolute;bottom:36px;left:60px;right:60px;display:flex;justify-content:space-between;align-items:center;">
+            <span style="font-size:9px;color:rgba(184,148,95,.28);letter-spacing:1px;">TENSIONS · ÉMANCIPATION · PATRIARCAT · POST-RÉVOLUTION</span>
+          </div>
+          <span class="slide-number">01 / 12</span>
+        </div>
+      </div>
+
+      <!-- SLIDE 2 — PROBLÉMATIQUE -->
+      <div class="slide" id="slide-2">
+        <div class="slide-inner bg-deep-ink">
+          <span class="label-tag">02 · Problématique</span>
+          <h2 class="slide-title" style="margin-bottom:20px;">Du voile à la voix :<br/><em>la femme-sujet</em></h2>
+
+          <div class="row g-3" style="flex:1;">
+            <div class="col-md-6">
+              <div style="height:100%;display:flex;flex-direction:column;gap:10px;">
+                <div style="background:rgba(184,148,95,.06);border:1px solid rgba(184,148,95,.18);border-radius:4px;padding:18px;">
+                  <span style="font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:8px;">Objet → Sujet</span>
+                  <p class="body-text">Le passage d'une représentation de la femme comme <strong style="color:var(--gold-light)">objet</strong> — souvent associée à la victimisation — vers une <strong style="color:var(--gold-light)">femme-sujet</strong>, actrice de sa propre histoire, politique et désirante.</p>
+                </div>
+                <div style="background:rgba(45,106,106,.08);border:1px solid rgba(45,106,106,.25);border-radius:4px;padding:18px;">
+                  <span style="font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--accent-teal-light);display:block;margin-bottom:8px;">Pourquoi maintenant ?</span>
+                  <p class="body-text">La période postrévolutionnaire a permis une <strong style="color:#7ac0c0">libération de la parole</strong>, mais s'accompagne de la persistance d'inégalités structurelles.</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div style="height:100%;display:flex;flex-direction:column;justify-content:center;gap:10px;">
+                <div style="padding:18px;background:rgba(255,255,255,.02);border-radius:4px;border:1px dashed rgba(184,148,95,.15);">
+                  <p style="font-size:9px;letter-spacing:2px;text-transform:uppercase;color:rgba(184,148,95,.4);margin-bottom:12px;">Tensions centrales</p>
+                  <div style="display:flex;flex-direction:column;gap:9px;">
+                    <div style="display:flex;align-items:center;gap:8px;">
+                      <div style="flex:1;text-align:right;font-size:11.5px;color:#c5bdb5;">Émancipation</div>
+                      <div style="width:2px;height:24px;background:linear-gradient(180deg,var(--gold),var(--accent-teal));border-radius:1px;"></div>
+                      <div style="flex:1;text-align:left;font-size:11.5px;color:#c5bdb5;">Patriarcat</div>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:8px;">
+                      <div style="flex:1;text-align:right;font-size:11.5px;color:#c5bdb5;">Modernité</div>
+                      <div style="width:2px;height:24px;background:linear-gradient(180deg,var(--gold),#c06060);border-radius:1px;"></div>
+                      <div style="flex:1;text-align:left;font-size:11.5px;color:#c5bdb5;">Tradition</div>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:8px;">
+                      <div style="flex:1;text-align:right;font-size:11.5px;color:#c5bdb5;">Liberté créative</div>
+                      <div style="width:2px;height:24px;background:linear-gradient(180deg,var(--gold-light),rgba(184,148,95,.3));border-radius:1px;"></div>
+                      <div style="flex:1;text-align:left;font-size:11.5px;color:#c5bdb5;">Autocensure</div>
+                    </div>
+                  </div>
+                </div>
+                <ul class="bullet-list">
+                  <li><span class="bullet-dot"></span><span>Asymétries de pouvoir persistantes dans l'industrie cinématographique</span></li>
+                  <li><span class="bullet-dot"></span><span><strong>Plafond de verre</strong> dans l'accès aux ressources et à la reconnaissance</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <span class="slide-number">02 / 12</span>
+        </div>
+      </div>
+
+      <!-- SLIDE 3 — CADRE THÉORIQUE -->
+      <div class="slide" id="slide-3">
+        <div class="slide-inner bg-warm-dark">
+          <span class="label-tag">03 · Approches Théoriques</span>
+          <h2 class="slide-title" style="margin-bottom:20px;">Trois piliers <em>conceptuels</em></h2>
+
+          <div class="row g-3" style="flex:1;align-items:stretch;">
+            <div class="col-md-4">
+              <div class="theory-card">
+                <span class="card-tag">Sociologie Clinique</span>
+                <h4>Vincent de Gaulejac</h4>
+                <p>Le cinéma comme <em>dispositif clinique</em> diagnostiquant les contradictions sociales — souffrance genrée et névrose de classe.</p>
+                <span class="concept">Souffrance genrée</span>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="theory-card" style="border-color:rgba(45,106,106,.35);background:rgba(45,106,106,.07);">
+                <span class="card-tag" style="color:var(--accent-teal-light);">Approche Genre</span>
+                <h4>Laura Mulvey</h4>
+                <p>Le <em>Male Gaze</em> et son inversion : comment les réalisatrices subvertissent la violence symbolique du regard masculin.</p>
+                <span class="concept" style="border-color:rgba(45,106,106,.4);color:#7ac0c0;">Male Gaze → Regard subverti</span>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="theory-card" style="border-color:rgba(192,96,96,.3);background:rgba(192,96,96,.05);">
+                <span class="card-tag" style="color:#c07070;">Sociologie de l'Art</span>
+                <h4>Pierre Bourdieu</h4>
+                <p>Champ, capital symbolique et violence symbolique — l'art structuré par des rapports de force qui définissent le "goût légitime".</p>
+                <span class="concept" style="border-color:rgba(192,96,96,.3);color:#c07070;">Champ · Capital · Violence</span>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top:18px;padding:13px 18px;background:rgba(255,255,255,.02);border-radius:4px;border:1px dashed rgba(184,148,95,.12);">
+            <p style="font-size:9px;letter-spacing:2px;text-transform:uppercase;color:rgba(184,148,95,.4);margin-bottom:10px;">Schéma de synthèse</p>
+            <div style="display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;">
+              <div style="background:rgba(184,148,95,.1);border:1px solid rgba(184,148,95,.3);border-radius:4px;padding:5px 13px;display:inline-block;text-align:center;">
+                <span style="font-size:11px;color:var(--cream);">Socio-clinique</span><br/>
+                <span style="font-size:9px;color:var(--gold-light);">Souffrance</span>
+              </div>
+              <span style="color:rgba(184,148,95,.3);font-size:16px;">↔</span>
+              <div style="background:rgba(45,106,106,.1);border:1px solid rgba(45,106,106,.3);border-radius:4px;padding:5px 13px;display:inline-block;text-align:center;">
+                <span style="font-size:11px;color:var(--cream);">Genre</span><br/>
+                <span style="font-size:9px;color:#7ac0c0;">Regard</span>
+              </div>
+              <span style="color:rgba(184,148,95,.3);font-size:16px;">↔</span>
+              <div style="background:rgba(192,96,96,.08);border:1px solid rgba(192,96,96,.25);border-radius:4px;padding:5px 13px;display:inline-block;text-align:center;">
+                <span style="font-size:11px;color:var(--cream);">Sociologie de l'Art</span><br/>
+                <span style="font-size:9px;color:#c07070;">Pouvoir</span>
+              </div>
+            </div>
+          </div>
+          <span class="slide-number">03 / 12</span>
+        </div>
+      </div>
+
+      <!-- SLIDE 4 — MÉTHODOLOGIE -->
+      <div class="slide" id="slide-4">
+        <div class="slide-inner bg-dark-film">
+          <span class="label-tag">04 · Cadre Méthodologique</span>
+          <h2 class="slide-title" style="margin-bottom:7px;">Une triangulation <em>qualitative</em></h2>
+          <p class="body-text" style="margin-bottom:22px;max-width:580px;">Trois dispositifs complémentaires pour une compréhension globale du processus de production des représentations.</p>
+
+          <div class="method-flow" style="margin-bottom:20px;">
+            <div class="method-step">
+              <svg width="26" height="26" viewBox="0 0 28 28" fill="none" style="display:block;margin:0 auto;"><rect x="2" y="4" width="24" height="20" rx="2" stroke="#b8945f" stroke-width="1.2"/><circle cx="14" cy="14" r="5" stroke="#b8945f" stroke-width="1.2"/><circle cx="14" cy="14" r="2" fill="#b8945f" opacity="0.4"/></svg>
+              <span class="method-step-title">Analyse Filmique</span>
+              <span class="method-step-text">15 films (1994–2024)<br/>Déconstruction des figures féminines</span>
+            </div>
+            <div class="method-arrow">→</div>
+            <div class="method-step" style="background:rgba(45,106,106,.08);border-color:rgba(45,106,106,.25);">
+              <svg width="26" height="26" viewBox="0 0 28 28" fill="none" style="display:block;margin:0 auto;"><circle cx="10" cy="10" r="6" stroke="#3d8a8a" stroke-width="1.2"/><path d="M16 24c0-3.31-2.69-6-6-6s-6 2.69-6 6" stroke="#3d8a8a" stroke-width="1.2"/><circle cx="20" cy="10" r="4" stroke="#3d8a8a" stroke-width="1"/><path d="M24 24c0-2.21-1.79-4-4-4" stroke="#3d8a8a" stroke-width="1"/></svg>
+              <span class="method-step-title" style="color:#7ac0c0;">Entretiens</span>
+              <span class="method-step-text">10 réalisateur·rice·s<br/>Juil. 2025 – Jan. 2026</span>
+            </div>
+            <div class="method-arrow">→</div>
+            <div class="method-step" style="background:rgba(192,96,96,.06);border-color:rgba(192,96,96,.2);">
+              <svg width="26" height="26" viewBox="0 0 28 28" fill="none" style="display:block;margin:0 auto;"><path d="M4 8h20M4 14h14M4 20h8" stroke="#c06060" stroke-width="1.2" stroke-linecap="round"/><circle cx="22" cy="20" r="4" stroke="#c06060" stroke-width="1.2"/></svg>
+              <span class="method-step-title" style="color:#c07070;">Observation</span>
+              <span class="method-step-text">Plateaux · Castings<br/>Projections-débats</span>
+            </div>
+          </div>
+
+          <div class="row g-3">
+            <div class="col-md-7">
+              <div class="highlight-box">
+                <p style="color:#7ac0c0;"><strong style="color:#9dd4d4;">Logique d'intervention sociologique :</strong> Cette triangulation méthodologique permet une compréhension globale du processus de production des représentations, inscrivant la recherche dans une logique d'intervention et de co-construction.</p>
+              </div>
+            </div>
+            <div class="col-md-5">
+              <div style="display:flex;gap:10px;">
+                <div style="flex:1;text-align:center;padding:11px;background:rgba(255,255,255,.02);border-radius:4px;border:1px solid rgba(184,148,95,.1);">
+                  <div style="font-family:'Cormorant Garamond',serif;font-size:1.7rem;color:var(--gold-light);">7</div>
+                  <div style="font-size:9px;color:#6b5e52;letter-spacing:1px;text-transform:uppercase;">Mois de terrain</div>
+                </div>
+                <div style="flex:1;text-align:center;padding:11px;background:rgba(255,255,255,.02);border-radius:4px;border:1px solid rgba(184,148,95,.1);">
+                  <div style="font-family:'Cormorant Garamond',serif;font-size:1.7rem;color:var(--gold-light);">+14h</div>
+                  <div style="font-size:9px;color:#6b5e52;letter-spacing:1px;text-transform:uppercase;">D'entretiens</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <span class="slide-number">04 / 12</span>
+        </div>
+      </div>
+
+      <!-- SLIDE 5 — INTERVENTION SOCIOLOGIQUE -->
+      <div class="slide" id="slide-5">
+        <div class="slide-inner bg-deep-ink">
+          <span class="label-tag">05 · Démarche de l'Intervention</span>
+          <h2 class="slide-title" style="margin-bottom:18px;">La Co-construction<br/><em>comme méthode</em></h2>
+
+          <div class="row g-3" style="flex:1;">
+            <div class="col-md-7">
+              <div style="height:100%;display:flex;flex-direction:column;gap:10px;">
+                <div class="quote-block">
+                  "L'intervention n'est pas une simple observation, c'est un acte de co-construction."
+                </div>
+                <ul class="bullet-list">
+                  <li><span class="bullet-dot"></span><div><strong>Plateaux de tournage</strong><span class="sub-bullet">Observation des micro-directives de mise en scène du corps</span></div></li>
+                  <li><span class="bullet-dot"></span><div><strong>Castings</strong><span class="sub-bullet">Analyse des normes de genre incorporées lors de la sélection</span></div></li>
+                  <li><span class="bullet-dot"></span><div><strong>Projections-débats</strong><span class="sub-bullet">Espaces de réflexivité et déconstruction collective</span></div></li>
+                </ul>
+                <div style="background:rgba(184,148,95,.06);border:1px solid rgba(184,148,95,.15);border-radius:4px;padding:12px 15px;">
+                  <span style="font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:5px;">Exemple concret</span>
+                  <p style="font-size:11.5px;color:#a89e94;font-style:italic;margin:0;">"Sois séduisante mais résistante" — directive révélatrice des normes incorporées dans le processus créatif</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-5">
+              <div style="height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;">
+                <svg viewBox="0 0 220 220" width="195" height="195">
+                  <defs>
+                    <marker id="arr5" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+                      <path d="M0,0 L6,3 L0,6 Z" fill="rgba(184,148,95,0.45)"/>
+                    </marker>
+                  </defs>
+                  <circle cx="110" cy="110" r="34" fill="rgba(184,148,95,.08)" stroke="rgba(184,148,95,.35)" stroke-width="1.5"/>
+                  <text x="110" y="105" text-anchor="middle" font-family="Cormorant Garamond" font-size="10" fill="#d4ccc4">Co-</text>
+                  <text x="110" y="118" text-anchor="middle" font-family="Cormorant Garamond" font-size="10" fill="#d4ccc4">construction</text>
+
+                  <circle cx="110" cy="30" r="22" fill="rgba(45,106,106,.1)" stroke="rgba(45,106,106,.3)" stroke-width="1"/>
+                  <text x="110" y="26" text-anchor="middle" font-size="9" fill="#7ac0c0">Déconstruction</text>
+                  <text x="110" y="38" text-anchor="middle" font-size="9" fill="#7ac0c0">interne</text>
+
+                  <circle cx="192" cy="155" r="22" fill="rgba(184,148,95,.07)" stroke="rgba(184,148,95,.25)" stroke-width="1"/>
+                  <text x="192" y="151" text-anchor="middle" font-size="9" fill="#b8945f">Réflexivité</text>
+                  <text x="192" y="163" text-anchor="middle" font-size="9" fill="#b8945f">incarnée</text>
+
+                  <circle cx="28" cy="155" r="22" fill="rgba(192,96,96,.07)" stroke="rgba(192,96,96,.25)" stroke-width="1"/>
+                  <text x="28" y="151" text-anchor="middle" font-size="9" fill="#c07070">Critique</text>
+                  <text x="28" y="163" text-anchor="middle" font-size="9" fill="#c07070">sociale</text>
+
+                  <path d="M110 52 L110 76" stroke="rgba(184,148,95,.3)" stroke-width="1" marker-end="url(#arr5)"/>
+                  <path d="M170 124 L148 116" stroke="rgba(184,148,95,.3)" stroke-width="1" marker-end="url(#arr5)"/>
+                  <path d="M50 124 L72 116" stroke="rgba(184,148,95,.3)" stroke-width="1" marker-end="url(#arr5)"/>
+                </svg>
+                <p style="font-size:9px;color:rgba(184,148,95,.35);text-align:center;letter-spacing:1px;text-transform:uppercase;margin-top:6px;">Objectif : déconstruire de l'intérieur</p>
+              </div>
+            </div>
+          </div>
+          <span class="slide-number">05 / 12</span>
+        </div>
+      </div>
+
+      <!-- SLIDE 6 — CORPUS FILMIQUE -->
+      <div class="slide" id="slide-6">
+        <div class="slide-inner bg-warm-dark">
+          <div class="slide-header" style="margin-bottom:12px;">
+            <div>
+              <span class="label-tag">06 · Résultats — Analyse Filmique</span>
+              <h2 class="slide-title">Corpus 1994–2024 :<br/><em>15 films, 30 ans d'évolution</em></h2>
+            </div>
+            <div style="text-align:right;">
+              <div style="background:rgba(184,148,95,.08);border:1px solid rgba(184,148,95,.2);border-radius:4px;padding:8px 14px;display:inline-block;">
+                <div style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:var(--gold-light);">Juillet – Décembre</div>
+                <div style="font-size:9px;color:#6b5e52;letter-spacing:1px;">PÉRIODE D'ANALYSE</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="film-grid" style="flex:1;align-content:start;">
+            <div class="film-item"><span class="film-year">1994</span><span class="film-title">Les Silences du palais</span><span class="film-director">Moufida Tlatli</span></div>
+            <div class="film-item"><span class="film-year">2019</span><span class="film-title">Nora rêve</span><span class="film-director">Hind Boujemaa</span></div>
+            <div class="film-item"><span class="film-year">2000</span><span class="film-title">La Saison des hommes</span><span class="film-director">Moufida Tlatli</span></div>
+            <div class="film-item"><span class="film-year">2019/20</span><span class="film-title">Un divan à Tunis</span><span class="film-director">Manele Labidi</span></div>
+            <div class="film-item"><span class="film-year">2015/16</span><span class="film-title">À peine j'ouvre les yeux</span><span class="film-director">Leyla Bouzid</span></div>
+            <div class="film-item"><span class="film-year">2020</span><span class="film-title">L'Homme qui a vendu sa peau</span><span class="film-director">Kaouther Ben Hania</span></div>
+            <div class="film-item"><span class="film-year">2016</span><span class="film-title">Je t'aime Hedi</span><span class="film-director">M. Ben Attia</span></div>
+            <div class="film-item"><span class="film-year">2020</span><span class="film-title">El Harba</span><span class="film-director">Ghazi Ghazouani</span></div>
+            <div class="film-item"><span class="film-year">2016</span><span class="film-title">Thala mon amour</span><span class="film-director">Mehdi Hmili</span></div>
+            <div class="film-item"><span class="film-year">2022</span><span class="film-title">Sous les figues</span><span class="film-director">Erige Sehiri</span></div>
+            <div class="film-item"><span class="film-year">2017</span><span class="film-title">La Belle et la meute</span><span class="film-director">Kaouther Ben Hania</span></div>
+            <div class="film-item"><span class="film-year">2023</span><span class="film-title">Al Mabyen</span><span class="film-director">Nada Mezni Hafaiedh</span></div>
+            <div class="film-item"><span class="film-year">2018</span><span class="film-title">Fatwa</span><span class="film-director">M. Ben Mahmoud</span></div>
+            <div class="film-item"><span class="film-year">2024</span><span class="film-title">Aicha</span><span class="film-director">Mehdi Barsaoui</span></div>
+            <div class="film-item"><span class="film-year">2019</span><span class="film-title">Un fils (Dans mes yeux)</span><span class="film-director">Mehdi Barsaoui</span></div>
+          </div>
+
+          <hr class="gold-rule-full">
+          <div style="display:flex;gap:12px;flex-wrap:wrap;">
+            <div style="background:rgba(184,148,95,.08);border:1px solid rgba(184,148,95,.2);border-radius:4px;padding:7px 14px;flex:1;min-width:180px;">
+              <span style="font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:3px;">Résultat principal</span>
+              <p style="font-size:11px;color:#c5bdb5;margin:0;">Image <strong style="color:var(--gold-light)">hybride</strong> oscillant entre fausse modernité et quête d'émancipation véritable</p>
+            </div>
+            <div style="background:rgba(45,106,106,.07);border:1px solid rgba(45,106,106,.2);border-radius:4px;padding:7px 14px;flex:1;min-width:180px;">
+              <span style="font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--accent-teal-light);display:block;margin-bottom:3px;">Apport</span>
+              <p style="font-size:11px;color:#c5bdb5;margin:0;">Révélation des <strong style="color:#7ac0c0">mécanismes invisibles</strong> de domination et de violence symbolique</p>
+            </div>
+          </div>
+          <span class="slide-number">06 / 12</span>
+        </div>
+      </div>
+
+      <!-- SLIDE 7 — ENTRETIENS -->
+      <div class="slide" id="slide-7">
+        <div class="slide-inner bg-dark-film">
+          <span class="label-tag">07 · Résultats — Entretiens Semi-directifs</span>
+          <h2 class="slide-title" style="margin-bottom:16px;">Voix des <em>créateur·rice·s</em></h2>
+
+          <div class="row g-3" style="flex:1;">
+            <div class="col-md-5">
+              <div style="background:rgba(255,255,255,.02);border:1px solid rgba(184,148,95,.1);border-radius:4px;padding:13px;height:100%;">
+                <p style="font-size:9px;letter-spacing:2px;text-transform:uppercase;color:rgba(184,148,95,.4);margin-bottom:9px;">10 entretiens · 7 mois</p>
+                <div class="interview-item"><span class="interview-name">Mehdi Hmili</span><div class="interview-bar-wrap"><div class="interview-bar" style="width:100%"></div></div><span class="interview-dur">2h00</span></div>
+                <div class="interview-item"><span class="interview-name">Moncef Dhouib</span><div class="interview-bar-wrap"><div class="interview-bar" style="width:100%"></div></div><span class="interview-dur">2h00</span></div>
+                <div class="interview-item"><span class="interview-name">Salma Baccar</span><div class="interview-bar-wrap"><div class="interview-bar" style="width:75%"></div></div><span class="interview-dur">1h30</span></div>
+                <div class="interview-item"><span class="interview-name">Salma Hobby</span><div class="interview-bar-wrap"><div class="interview-bar" style="width:58%"></div></div><span class="interview-dur">1h10</span></div>
+                <div class="interview-item"><span class="interview-name">Ismahane Lahmer</span><div class="interview-bar-wrap"><div class="interview-bar" style="width:52%"></div></div><span class="interview-dur">1h05</span></div>
+                <div class="interview-item"><span class="interview-name">Rabie Takeli</span><div class="interview-bar-wrap"><div class="interview-bar" style="width:50%"></div></div><span class="interview-dur">1h00</span></div>
+                <div class="interview-item"><span class="interview-name">Hajer Ellafi</span><div class="interview-bar-wrap"><div class="interview-bar" style="width:50%"></div></div><span class="interview-dur">1h00</span></div>
+                <div class="interview-item"><span class="interview-name">Lotfi Achour</span><div class="interview-bar-wrap"><div class="interview-bar" style="width:50%"></div></div><span class="interview-dur">1h00</span></div>
+                <div class="interview-item"><span class="interview-name">Hiba Dhaouadi</span><div class="interview-bar-wrap"><div class="interview-bar" style="width:50%"></div></div><span class="interview-dur">1h00</span></div>
+                <div class="interview-item"><span class="interview-name">Heifel Ben Youssef</span><div class="interview-bar-wrap"><div class="interview-bar" style="width:50%"></div></div><span class="interview-dur">1h00</span></div>
+              </div>
+            </div>
+            <div class="col-md-7">
+              <div style="height:100%;display:flex;flex-direction:column;gap:8px;justify-content:center;">
+                <div class="axis-card">
+                  <div class="axis-number">01</div>
+                  <div class="axis-title">Axe · Perceptions</div>
+                  <p class="axis-text">Le cinéma comme dispositif de déconstruction des stéréotypes — transformation de la femme de victime passive en <strong style="color:var(--gold-light)">sujet politique autonome et désirant</strong>.</p>
+                </div>
+                <div class="axis-card" style="border-left-color:var(--accent-teal);">
+                  <div class="axis-number" style="color:rgba(45,106,106,.25);">02</div>
+                  <div class="axis-title" style="color:#7ac0c0;">Axe · Choix &amp; Arbitrages</div>
+                  <p class="axis-text">Négociation constante entre <strong style="color:#7ac0c0">audace thématique</strong> et autocensure liée au contexte social, culturel et institutionnel.</p>
+                </div>
+                <div class="axis-card" style="border-left-color:#c06060;">
+                  <div class="axis-number" style="color:rgba(192,96,96,.2);">03</div>
+                  <div class="axis-title" style="color:#c07070;">Axe · Contexte &amp; Influences</div>
+                  <p class="axis-text">Production marquée par le poids des traditions, les transformations <strong style="color:#c07070">post-2011</strong> et les exigences des financements internationaux.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <span class="slide-number">07 / 12</span>
+        </div>
+      </div>
+
+      <!-- SLIDE 8 — OBSERVATION PARTICIPANTE -->
+      <div class="slide" id="slide-8">
+        <div class="slide-inner bg-deep-ink">
+          <span class="label-tag">08 · Observation Participante</span>
+          <h2 class="slide-title" style="margin-bottom:18px;">Le genre en <em>acte</em></h2>
+
+          <div class="row g-3" style="flex:1;">
+            <div class="col-md-6">
+              <div style="height:100%;display:flex;flex-direction:column;gap:10px;">
+                <p class="body-text">L'observation dans les lieux de fabrication révèle comment les normes de genre s'incorporent dans le processus créatif.</p>
+                <ul class="bullet-list">
+                  <li><span class="bullet-dot"></span><div><strong>Mise en scène du corps féminin</strong> à travers des micro-directives<span class="sub-bullet">Ex : "Sois séduisante mais résistante"</span></div></li>
+                  <li><span class="bullet-dot"></span><div><strong>Transformation progressive</strong> vers la femme-sujet politique<span class="sub-bullet">Visible dans les échanges sur plateau et en casting</span></div></li>
+                  <li><span class="bullet-dot"></span><div><strong>Négociation constante</strong> entre audace créative et autocensure</div></li>
+                </ul>
+                <div class="quote-block" style="margin-top:auto;">
+                  "Nous sommes en train d'imposer notre présence."
+                  <br/><span style="font-size:10px;color:rgba(184,148,95,.5);font-style:normal;">— Verbatim d'entretien</span>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div style="height:100%;display:flex;flex-direction:column;justify-content:center;gap:12px;">
+                <p style="font-size:9px;letter-spacing:2px;text-transform:uppercase;color:rgba(184,148,95,.4);margin-bottom:4px;">Transformation observée</p>
+                <div style="display:grid;grid-template-columns:1fr 36px 1fr;gap:0;align-items:stretch;">
+                  <div style="background:rgba(192,96,96,.07);border:1px solid rgba(192,96,96,.2);border-radius:4px 0 0 4px;padding:14px;text-align:center;">
+                    <p style="font-size:9px;letter-spacing:2px;color:#c07070;text-transform:uppercase;margin-bottom:7px;">Avant</p>
+                    <p style="font-family:'Cormorant Garamond',serif;font-size:1.05rem;color:#c5bdb5;font-style:italic;">Femme-objet</p>
+                    <p style="font-size:10px;color:#7a7068;margin-top:5px;">Victimisation<br/>Regard masculin<br/>Passivité</p>
+                  </div>
+                  <div style="display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.02);border-top:1px solid rgba(184,148,95,.1);border-bottom:1px solid rgba(184,148,95,.1);">
+                    <span style="color:rgba(184,148,95,.4);font-size:16px;">→</span>
+                  </div>
+                  <div style="background:rgba(45,106,106,.08);border:1px solid rgba(45,106,106,.25);border-radius:0 4px 4px 0;padding:14px;text-align:center;">
+                    <p style="font-size:9px;letter-spacing:2px;color:#7ac0c0;text-transform:uppercase;margin-bottom:7px;">Après</p>
+                    <p style="font-family:'Cormorant Garamond',serif;font-size:1.05rem;color:#c5bdb5;font-style:italic;">Femme-sujet</p>
+                    <p style="font-size:10px;color:#7a7068;margin-top:5px;">Autonomie<br/>Regard subverti<br/>Désir propre</p>
+                  </div>
+                </div>
+                <div style="padding:10px 14px;background:rgba(184,148,95,.04);border:1px dashed rgba(184,148,95,.15);border-radius:4px;">
+                  <p style="font-size:10.5px;color:#8a8078;margin:0;text-align:center;font-style:italic;">Transformation <strong style="color:var(--gold-light)">progressive mais incomplète</strong> sans changement des structures de pouvoir</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <span class="slide-number">08 / 12</span>
+        </div>
+      </div>
+
+      <!-- SLIDE 9 — JUSTIFICATION INTERVENTION -->
+      <div class="slide" id="slide-9">
+        <div class="slide-inner bg-warm-dark">
+          <span class="label-tag">09 · Justification de l'Intervention</span>
+          <h2 class="slide-title" style="margin-bottom:18px;">Synthèse <em>théorique / empirique</em></h2>
+
+          <div class="row g-3" style="flex:1;">
+            <div class="col-md-7">
+              <div style="height:100%;display:flex;flex-direction:column;gap:9px;">
+                <ul class="bullet-list">
+                  <li><span class="bullet-dot"></span><div><strong>Verbatims transformés en outils critiques</strong><span class="sub-bullet">Les discours deviennent instruments d'analyse et de déconstruction</span></div></li>
+                  <li><span class="bullet-dot"></span><div><strong>Réflexivité incarnée</strong><span class="sub-bullet">Comprendre le stéréotype en le jouant, le vivant de l'intérieur</span></div></li>
+                  <li><span class="bullet-dot"></span><div><strong>Déconstruction des représentations dominantes</strong><span class="sub-bullet">Reconfiguration de l'image féminine par l'intervention active</span></div></li>
+                </ul>
+                <div style="margin-top:auto;">
+                  <p style="font-size:9px;letter-spacing:2px;text-transform:uppercase;color:rgba(184,148,95,.4);margin-bottom:9px;">Trois niveaux de contraintes révélés</p>
+                  <div class="constraint-item">
+                    <div class="constraint-icon-wrap" style="background:rgba(192,96,96,.1);border:1px solid rgba(192,96,96,.25);">
+                      <svg width="16" height="16" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="7" stroke="#c06060" stroke-width="1.2"/><path d="M9 5v4M9 13v.5" stroke="#c06060" stroke-width="1.5" stroke-linecap="round"/></svg>
+                    </div>
+                    <div>
+                      <strong style="font-size:12px;color:#c07070;">Internes</strong>
+                      <p style="font-size:10.5px;color:#7a7068;margin:1px 0 0;">Psychiques et incorporées — autocensure, intériorisation des normes</p>
+                    </div>
+                  </div>
+                  <div class="constraint-item">
+                    <div class="constraint-icon-wrap" style="background:rgba(184,148,95,.1);border:1px solid rgba(184,148,95,.25);">
+                      <svg width="16" height="16" viewBox="0 0 18 18" fill="none"><path d="M9 2L16 7v9H2V7L9 2Z" stroke="#b8945f" stroke-width="1.2"/><path d="M6 16v-5h6v5" stroke="#b8945f" stroke-width="1"/></svg>
+                    </div>
+                    <div>
+                      <strong style="font-size:12px;color:var(--gold-light);">Culturelles</strong>
+                      <p style="font-size:10.5px;color:#7a7068;margin:1px 0 0;">Traditions, religion, pression sociale et familiale</p>
+                    </div>
+                  </div>
+                  <div class="constraint-item">
+                    <div class="constraint-icon-wrap" style="background:rgba(45,106,106,.1);border:1px solid rgba(45,106,106,.25);">
+                      <svg width="16" height="16" viewBox="0 0 18 18" fill="none"><rect x="2" y="5" width="14" height="10" rx="1" stroke="#3d8a8a" stroke-width="1.2"/><path d="M5 5V4a4 4 0 018 0v1" stroke="#3d8a8a" stroke-width="1.2"/></svg>
+                    </div>
+                    <div>
+                      <strong style="font-size:12px;color:#7ac0c0;">Externes</strong>
+                      <p style="font-size:10.5px;color:#7a7068;margin:1px 0 0;">Marché international, contraintes politiques, logiques de financement</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-5">
+              <div style="height:100%;display:flex;align-items:center;justify-content:center;">
+                <svg viewBox="0 0 200 200" width="185" height="185">
+                  <circle cx="100" cy="100" r="88" fill="none" stroke="rgba(45,106,106,.25)" stroke-width="1" stroke-dasharray="4,3"/>
+                  <circle cx="100" cy="100" r="63" fill="none" stroke="rgba(184,148,95,.25)" stroke-width="1" stroke-dasharray="4,3"/>
+                  <circle cx="100" cy="100" r="36" fill="rgba(192,96,96,.04)" stroke="rgba(192,96,96,.3)" stroke-width="1" stroke-dasharray="4,3"/>
+                  <text x="100" y="97" text-anchor="middle" font-family="Cormorant Garamond" font-size="10" fill="#c07070">Internes</text>
+                  <text x="100" y="110" text-anchor="middle" font-size="8" fill="rgba(192,96,96,.45)">psychiques</text>
+                  <text x="100" y="46" text-anchor="middle" font-family="Cormorant Garamond" font-size="10" fill="#b8945f">Culturelles</text>
+                  <text x="100" y="162" text-anchor="middle" font-size="8" fill="rgba(184,148,95,.45)">traditions</text>
+                  <text x="100" y="18" text-anchor="middle" font-family="Cormorant Garamond" font-size="10" fill="#7ac0c0">Externes</text>
+                  <text x="100" y="187" text-anchor="middle" font-size="8" fill="rgba(45,106,106,.45)">marché · politique</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+          <span class="slide-number">09 / 12</span>
+        </div>
+      </div>
+
+      <!-- SLIDE 10 — CINÉMA LABORATOIRE -->
+      <div class="slide" id="slide-10">
+        <div class="slide-inner bg-dark-film">
+          <span class="label-tag">10 · Le Cinéma dans le Champ Artistique</span>
+          <h2 class="slide-title" style="margin-bottom:18px;">Du voyeurisme à la <em>reconnaissance</em></h2>
+
+          <div class="row g-3" style="flex:1;">
+            <div class="col-md-8">
+              <div style="height:100%;display:flex;flex-direction:column;gap:12px;">
+                <div style="background:rgba(184,148,95,.06);border:1px solid rgba(184,148,95,.2);border-radius:4px;padding:18px;">
+                  <p style="font-family:'Cormorant Garamond',serif;font-size:clamp(.95rem,1.4vw,1.22rem);color:#d4ccc4;font-style:italic;margin:0;line-height:1.7;">
+                    "Le cinéma tunisien ne se contente plus de <strong style="color:var(--gold-light)">refléter</strong> la société, il devient un <strong style="color:var(--gold-light)">laboratoire d'émancipation</strong>."
+                  </p>
+                </div>
+                <ul class="bullet-list">
+                  <li><span class="bullet-dot"></span><div><strong>Du voyeurisme à la reconnaissance</strong><span class="sub-bullet">L'intervention sociologique rend visible l'invisible</span></div></li>
+                  <li><span class="bullet-dot"></span><div><strong>Le chercheur comme acteur</strong><span class="sub-bullet">Posture active au sein du processus créatif, non simple observateur</span></div></li>
+                  <li><span class="bullet-dot"></span><div><strong>Espace d'expérimentation sociale</strong><span class="sub-bullet">Le plateau : laboratoire où se rejouent les rapports de genre</span></div></li>
+                </ul>
+                <div style="background:rgba(45,106,106,.08);border:1px solid rgba(45,106,106,.2);border-radius:4px;padding:12px 15px;">
+                  <p style="font-size:11px;color:#7ac0c0;margin:0;font-style:italic;">L'intervention sociologique aide à passer de la représentation passive à la <strong style="color:#9dd4d4">reconnaissance active</strong> de la femme comme sujet autonome.</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div style="height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;">
+                <svg viewBox="0 0 160 200" width="145" height="185">
+                  <defs>
+                    <radialGradient id="glow10" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stop-color="#b8945f" stop-opacity="0.12"/>
+                      <stop offset="100%" stop-color="#b8945f" stop-opacity="0"/>
+                    </radialGradient>
+                  </defs>
+                  <circle cx="80" cy="100" r="68" fill="url(#glow10)"/>
+                  <circle cx="80" cy="100" r="26" fill="rgba(184,148,95,.1)" stroke="rgba(184,148,95,.4)" stroke-width="1.5"/>
+                  <text x="80" y="97" text-anchor="middle" font-family="Cormorant Garamond" font-size="9" fill="#d4ccc4">Chercheur</text>
+                  <text x="80" y="109" text-anchor="middle" font-size="8" fill="rgba(184,148,95,.55)">acteur</text>
+
+                  <circle cx="80" cy="24" r="18" fill="rgba(45,106,106,.1)" stroke="rgba(45,106,106,.3)" stroke-width="1"/>
+                  <text x="80" y="20" text-anchor="middle" font-size="8" fill="#7ac0c0">Création</text>
+                  <text x="80" y="31" text-anchor="middle" font-size="8" fill="#7ac0c0">artistique</text>
+
+                  <circle cx="145" cy="140" r="18" fill="rgba(184,148,95,.07)" stroke="rgba(184,148,95,.3)" stroke-width="1"/>
+                  <text x="145" y="136" text-anchor="middle" font-size="8" fill="#b8945f">Terrain</text>
+                  <text x="145" y="147" text-anchor="middle" font-size="8" fill="#b8945f">social</text>
+
+                  <circle cx="15" cy="140" r="18" fill="rgba(192,96,96,.07)" stroke="rgba(192,96,96,.3)" stroke-width="1"/>
+                  <text x="15" y="136" text-anchor="middle" font-size="8" fill="#c07070">Théorie</text>
+                  <text x="15" y="147" text-anchor="middle" font-size="8" fill="#c07070">critique</text>
+
+                  <line x1="80" y1="74" x2="80" y2="42" stroke="rgba(184,148,95,.2)" stroke-width="1" stroke-dasharray="3,2"/>
+                  <line x1="104" y1="116" x2="130" y2="130" stroke="rgba(184,148,95,.2)" stroke-width="1" stroke-dasharray="3,2"/>
+                  <line x1="56" y1="116" x2="30" y2="130" stroke="rgba(184,148,95,.2)" stroke-width="1" stroke-dasharray="3,2"/>
+                </svg>
+                <p style="font-size:9px;color:rgba(184,148,95,.32);text-align:center;letter-spacing:1px;text-transform:uppercase;">Déconstruction<br/>de l'intérieur</p>
+              </div>
+            </div>
+          </div>
+          <span class="slide-number">10 / 12</span>
+        </div>
+      </div>
+
+      <!-- SLIDE 11 — CONCLUSION -->
+      <div class="slide" id="slide-11">
+        <div class="slide-inner bg-deep-ink">
+          <span class="label-tag">11 · Conclusion</span>
+          <h2 class="slide-title" style="margin-bottom:5px;">Une transformation <em>en marche</em></h2>
+          <p class="body-text" style="margin-bottom:18px;max-width:580px;">Symbolique mais incomplète sans transformation des structures de pouvoir.</p>
+
+          <div style="display:flex;gap:0;margin-bottom:18px;border:1px solid rgba(184,148,95,.12);border-radius:4px;overflow:hidden;">
+            <div class="conclusion-pillar" style="border-top-color:var(--gold);background:rgba(184,148,95,.04);">
+              <svg width="26" height="26" viewBox="0 0 28 28" fill="none" style="display:block;margin:0 auto 8px;"><circle cx="14" cy="10" r="6" stroke="#b8945f" stroke-width="1.2"/><path d="M4 24c0-5.52 4.48-10 10-10s10 4.48 10 10" stroke="#b8945f" stroke-width="1.2"/></svg>
+              <h5>Sujet politique</h5>
+              <p>La femme à l'écran s'impose comme figure autonome et désirante</p>
+            </div>
+            <div style="width:1px;background:rgba(184,148,95,.1);"></div>
+            <div class="conclusion-pillar" style="border-top-color:var(--accent-teal);background:rgba(45,106,106,.04);">
+              <svg width="26" height="26" viewBox="0 0 28 28" fill="none" style="display:block;margin:0 auto 8px;"><path d="M4 14h20M14 4v20" stroke="#3d8a8a" stroke-width="1.2" stroke-linecap="round"/><circle cx="14" cy="14" r="10" stroke="#3d8a8a" stroke-width="1"/></svg>
+              <h5>Contraintes persistantes</h5>
+              <p>Les inégalités structurelles freinent la pleine émancipation dans le champ cinématographique</p>
+            </div>
+            <div style="width:1px;background:rgba(184,148,95,.1);"></div>
+            <div class="conclusion-pillar" style="border-top-color:#c06060;background:rgba(192,96,96,.04);">
+              <svg width="26" height="26" viewBox="0 0 28 28" fill="none" style="display:block;margin:0 auto 8px;"><path d="M14 4v8l5 5" stroke="#c06060" stroke-width="1.2" stroke-linecap="round"/><circle cx="14" cy="14" r="10" stroke="#c06060" stroke-width="1"/></svg>
+              <h5>Régulation nécessaire</h5>
+              <p>Une parité réelle exige une régulation pour l'accès aux financements et à la reconnaissance</p>
+            </div>
+          </div>
+
+          <div class="quote-block">
+            "Nous sommes en train d'imposer notre présence."
+            <br/><span style="font-size:10px;color:rgba(184,148,95,.5);font-style:normal;margin-top:4px;display:inline-block;">— Message clé issu des entretiens</span>
+          </div>
+          <span class="slide-number">11 / 12</span>
+        </div>
+      </div>
+
+      <!-- SLIDE 12 — PERSPECTIVES -->
+      <div class="slide" id="slide-12">
+        <div class="slide-inner cover-bg" style="justify-content:center;">
+          <div class="cover-accent-line"></div>
+          <div class="cover-film-strip"></div>
+
+          <div style="position:absolute;top:36px;left:60px;right:60px;display:flex;justify-content:space-between;align-items:center;">
+            <span class="institution-tag">Perspectives &amp; Ouverture</span>
+            <span style="font-size:10px;letter-spacing:1.5px;color:rgba(184,148,95,.28);">12 / 12</span>
+          </div>
+
+          <div style="max-width:780px;">
+            <span class="label-tag" style="margin-bottom:16px;">Ouverture</span>
+            <h1 class="slide-title" style="font-size:clamp(1.7rem,3.2vw,2.8rem);margin-bottom:22px;">
+              Vers une <em>parité réelle</em><br/>dans le cinéma tunisien
+            </h1>
+            <hr class="gold-rule-full" style="margin:18px 0;">
+
+            <div class="row g-3" style="margin-bottom:22px;">
+              <div class="col-md-4">
+                <div style="padding:13px;background:rgba(184,148,95,.06);border:1px solid rgba(184,148,95,.18);border-radius:4px;height:100%;">
+                  <p style="font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:7px;">Piste 01</p>
+                  <p style="font-size:11px;color:#c5bdb5;line-height:1.55;margin:0;">Régulation des financements pour une représentation équitable des femmes réalisatrices</p>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div style="padding:13px;background:rgba(45,106,106,.07);border:1px solid rgba(45,106,106,.2);border-radius:4px;height:100%;">
+                  <p style="font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--accent-teal-light);margin-bottom:7px;">Piste 02</p>
+                  <p style="font-size:11px;color:#c5bdb5;line-height:1.55;margin:0;">Extension du corpus à d'autres pays du Maghreb pour une analyse comparative régionale</p>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div style="padding:13px;background:rgba(192,96,96,.06);border:1px solid rgba(192,96,96,.18);border-radius:4px;height:100%;">
+                  <p style="font-size:9px;letter-spacing:2px;text-transform:uppercase;color:#c07070;margin-bottom:7px;">Piste 03</p>
+                  <p style="font-size:11px;color:#c5bdb5;line-height:1.55;margin:0;">Évaluation de l'impact des projections-débats sur la perception sociale du genre</p>
+                </div>
+              </div>
+            </div>
+
+            <div style="display:flex;align-items:center;gap:12px;padding:14px 18px;background:rgba(255,255,255,.02);border:1px solid rgba(184,148,95,.12);border-radius:4px;">
+              <svg width="28" height="28" viewBox="0 0 32 32" fill="none" style="flex-shrink:0;"><circle cx="16" cy="16" r="14" stroke="rgba(184,148,95,.3)" stroke-width="1"/><path d="M16 8v8l5 5" stroke="#b8945f" stroke-width="1.5" stroke-linecap="round"/></svg>
+              <p style="font-size:11px;color:#8a8078;font-style:italic;margin:0;">Le cinéma demeure un espace de lutte symbolique — chaque film, une négociation entre ce qui est montré et ce qui reste à conquérir.</p>
+            </div>
+          </div>
+
+          <div style="position:absolute;bottom:36px;left:60px;right:60px;display:flex;justify-content:space-between;align-items:center;">
+            <span style="font-size:9px;color:rgba(184,148,95,.22);letter-spacing:1px;">CINÉMA TUNISIEN · GENRE · POST-RÉVOLUTION · 2025–2026</span>
+            <div style="display:flex;gap:5px;align-items:center;">
+              <span style="width:5px;height:5px;border-radius:50%;background:var(--gold);display:inline-block;"></span>
+              <span style="font-size:9px;color:rgba(184,148,95,.32);letter-spacing:1px;">FIN</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Navigation -->
+    <div id="nav-bar">
+      <button class="nav-btn" id="btn-prev" onclick="navigate(-1)">
+        <svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M9 2L4 7l5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="nav-dots" id="nav-dots"></div>
+      <button class="nav-btn" id="btn-next" onclick="navigate(1)">
+        <svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M5 2l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="nav-counter" id="nav-counter">01 / 12</div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="module" src="/src/main.tsx"></script>
+    <script>
+      const TOTAL = 12;
+      let current = 1;
+      let isAnimating = false;
+
+      const slides = Array.from({ length: TOTAL }, (_, i) => document.getElementById('slide-' + (i + 1)));
+      const dotsContainer = document.getElementById('nav-dots');
+      const counter = document.getElementById('nav-counter');
+      const progressBar = document.getElementById('progress-bar');
+      const btnPrev = document.getElementById('btn-prev');
+      const btnNext = document.getElementById('btn-next');
+
+      for (let i = 0; i < TOTAL; i++) {
+        const dot = document.createElement('button');
+        dot.className = 'nav-dot' + (i === 0 ? ' active' : '');
+        dot.addEventListener('click', () => goTo(i + 1));
+        dotsContainer.appendChild(dot);
+      }
+
+      function updateUI() {
+        dotsContainer.querySelectorAll('.nav-dot').forEach((d, i) => d.classList.toggle('active', i === current - 1));
+        counter.textContent = String(current).padStart(2, '0') + ' / ' + String(TOTAL).padStart(2, '0');
+        progressBar.style.width = ((current / TOTAL) * 100) + '%';
+        btnPrev.disabled = current === 1;
+        btnNext.disabled = current === TOTAL;
+      }
+
+      function goTo(target) {
+        if (isAnimating || target === current || target < 1 || target > TOTAL) return;
+        isAnimating = true;
+        const dir = target > current ? 1 : -1;
+        const prev = slides[current - 1];
+        const next = slides[target - 1];
+
+        prev.classList.add('exit');
+        prev.style.transform = 'translateX(' + (-50 * dir) + 'px)';
+        next.style.cssText += 'transform:translateX(' + (50 * dir) + 'px);opacity:0;';
+        next.classList.add('active');
+
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+          next.style.transform = 'translateX(0)';
+          next.style.opacity = '1';
+        }));
+
+        setTimeout(() => {
+          prev.classList.remove('active', 'exit');
+          prev.style.transform = '';
+          prev.style.opacity = '';
+          next.style.transform = '';
+          next.style.opacity = '';
+          current = target;
+          updateUI();
+          isAnimating = false;
+        }, 680);
+      }
+
+      function navigate(dir) { goTo(current + dir); }
+
+      document.addEventListener('keydown', e => {
+        if (['ArrowRight','ArrowDown',' '].includes(e.key)) { e.preventDefault(); navigate(1); }
+        else if (['ArrowLeft','ArrowUp'].includes(e.key)) { e.preventDefault(); navigate(-1); }
+      });
+
+      let tx = 0;
+      document.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true });
+      document.addEventListener('touchend', e => {
+        const diff = tx - e.changedTouches[0].clientX;
+        if (Math.abs(diff) > 50) navigate(diff > 0 ? 1 : -1);
+      });
+
+      updateUI();
+    </script>
+  </body>
+</html>
